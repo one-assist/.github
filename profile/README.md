@@ -1,39 +1,62 @@
-# One Assistant
+<div align="center">
 
-One develops tooling and research focused on audio-driven assistants and compact classification engines. This organization brings together two complementary projects that address audio capture, transcription and downstream classification.
+# ONE
+
+**Voice interfaces. Language understanding. Efficient execution.**
+
+An open-source initiative exploring how voice-driven software can interpret user intent and interact with desktop systems.
+
+[Main project](https://github.com/one-assist/One) · [Classifier](https://github.com/one-assist/One-classifier) · [Roadmap & discussions](https://github.com/one-assist/One/issues)
+
+</div>
+
+---
 
 ## Projects
 
-- One — Voice assistant and transcription
-  - Repository: https://github.com/one-assist/One
-  - Short description: A Python-based voice assistant that uses fast-whisper for on-device or server transcription and processing.
-  - Primary focus: audio capture and transcription workflows, assistant orchestration and integration with voice models.
+| Project | Focus | Stack |
+| :--- | :--- | :--- |
+| [**ONE**](https://github.com/one-assist/One) | Desktop voice assistant with local speech transcription, intent classification, command parsing and system integrations. | Python · Slint · SQLite |
+| [**One-classifier**](https://github.com/one-assist/One-classifier) | Experimental native classification engine focused on frequency-based feature extraction and efficient classification. | C++ · CMake |
 
-- One-classifier — Frequency-based vectorization and classification engine
-  - Repository: https://github.com/one-assist/One-classifier
-  - Short description: A C++ library and toolset implementing frequency-based vectorization and classification algorithms for compact, high-performance classification workloads.
-  - Primary focus: efficient feature extraction and classification for constrained environments or high-throughput pipelines.
+## How ONE works
 
-## How these projects relate
+```mermaid
+flowchart LR
+    A[Voice input] --> B[Speech recognition]
+    B --> C[Intent classification]
+    C --> D[Lexer and parser]
+    D --> E[Command execution]
+    E --> F[Voice and UI feedback]
+```
 
-One and One-classifier are complementary: One focuses on audio capture and transcription while One-classifier provides lightweight, performant classification capabilities that can be applied to transcripts, features, or other extracted signals. They are maintained as separate repositories to allow independent development and language/runtime choices, while enabling integration where appropriate (for example, using One-classifier as an external service or native module for intent classification).
+ONE combines local speech recognition with a structured command-processing pipeline. Its desktop interface is built with Slint, while SQLite manages tasks and command history. Optional integrations extend its capabilities to external services.
 
-## Quick start
+The assistant is currently developed and tested on Linux. One-classifier is maintained as a separate project, with potential for future integration.
 
-- To evaluate the voice assistant:
-  1. Visit https://github.com/one-assist/One and follow that repository's README for installation and runtime instructions.
-- To evaluate the classifier:
-  1. Visit https://github.com/one-assist/One-classifier and follow that repository's README for build and usage instructions.
+## Engineering focus
 
-## Contribution and governance
+- **Modularity:** separate audio, language processing, execution and presentation.
+- **Efficiency:** prioritize lightweight processing and evaluate native implementations where appropriate.
+- **Local-first design:** retain local capabilities while allowing optional external integrations.
+- **Maintainability:** favor explicit interfaces, automated testing and clear documentation.
 
-- Each repository contains its own contributor guidelines, issue tracker, and CI. Please open issues or pull requests in the repository you are contributing to.
-- If you are unsure where to file a report or proposal, open an issue in the relevant project; maintainers will triage or redirect as needed.
+## Future direction
 
-## Licensing and notices
+We are exploring a provider-independent language understanding architecture that could support the existing classifier, local language models and remote AI providers through a common interface.
 
-- See each repository for its license file. Notably, the One repository lists an MIT License; confirm license files in each project before reuse.
+This is a research and design direction, not a currently available feature. See [issue #26](https://github.com/one-assist/One/issues/26) for the proposal.
 
-## Contact
+## Get involved
 
-For coordination across the organization (roadmap, cross-repo integration, governance), please open an issue in the repository most relevant to your proposal; maintainers will consolidate cross-cutting discussions as needed.
+Explore the [documentation](https://github.com/one-assist/One/tree/main/docs), read the [contribution guide](https://github.com/one-assist/One/blob/main/CONTRIBUTING.md), or share an idea through the [issue tracker](https://github.com/one-assist/One/issues).
+
+Refer to each repository for its licensing and development instructions.
+
+---
+
+<div align="center">
+
+**ONE** · Open-source development and experimentation
+
+</div>
